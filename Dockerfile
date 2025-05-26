@@ -1,7 +1,9 @@
-FROM php:8.3-fpm-alpine3.18
+FROM php:8.3-fpm-alpine
 
-# Installer les outils nécessaires pour MongoDB et la compilation
+# Installer les dépendances système
 RUN apk --no-cache add \
+    git \
+    curl \
     libcurl \
     libssl3 \
     pkgconfig \
@@ -9,28 +11,32 @@ RUN apk --no-cache add \
     gcc \
     make \
     build-base \
-    curl \
-    bash \
-    && pecl install mongodb \
-    && docker-php-ext-enable mongodb
+    libpng-dev \
+    libjpeg-turbo-dev \
+    freetype-dev \
+    oniguruma-dev \
+    icu-dev \
+    mysql-client \
+    bash
 
-# Installer les extensions PHP supplémentaires
+# Installer les extensions PHP
 RUN docker-php-ext-install mysqli pdo pdo_mysql
+RUN pecl install mongodb && docker-php-ext-enable mongodb
 
-# Installer Composer
+# Installer Composer depuis l'image officielle
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-# Créer le répertoire de travail
+# Définir le répertoire de travail
 WORKDIR /code
 
-# Copier les fichiers de l'app dans le conteneur
-COPY . /code
+# Copier tous les fichiers de l'application dans l'image
+COPY . .
 
-# Installer les dépendances Symfony
+# Installer les dépendances PHP avec Composer
 RUN composer install --no-interaction --no-progress --optimize-autoloader
 
-# Exposer le port HTTP
+# Exposer le port utilisé par Symfony (adapté pour Render)
 EXPOSE 8000
 
-# Commande de démarrage
+# Commande de démarrage (serveur Symfony)
 CMD ["php", "-S", "0.0.0.0:8000", "-t", "public"]
