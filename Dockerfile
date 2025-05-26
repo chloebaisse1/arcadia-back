@@ -1,42 +1,25 @@
-FROM php:8.3-fpm-alpine
+FROM php:8.3-cli
 
-# Installer les dépendances système
-RUN apk --no-cache add \
-    git \
-    curl \
-    libcurl \
-    libssl3 \
-    pkgconfig \
-    autoconf \
-    gcc \
-    make \
-    build-base \
-    libpng-dev \
-    libjpeg-turbo-dev \
-    freetype-dev \
-    oniguruma-dev \
-    icu-dev \
-    mysql-client \
-    bash
+# Installer les dépendances système nécessaires
+RUN apt-get update && apt-get install -y \
+    libssl-dev pkg-config git unzip zlib1g-dev libicu-dev g++ gnupg2 \
+    && pecl install mongodb-1.20.0 \
+    && docker-php-ext-enable mongodb
 
-# Installer les extensions PHP
-RUN docker-php-ext-install mysqli pdo pdo_mysql
-RUN pecl install mongodb && docker-php-ext-enable mongodb
+# Installer Composer
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-# Installer Composer depuis l'image officielle
-COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+# Créer le dossier de travail
+WORKDIR /app
 
-# Définir le répertoire de travail
-WORKDIR /code
-
-# Copier tous les fichiers de l'application dans l'image
+# Copier les fichiers de l'application
 COPY . .
 
-# Installer les dépendances PHP avec Composer
+# Installer les dépendances PHP
 RUN composer install --no-interaction --no-progress --optimize-autoloader
 
-# Exposer le port utilisé par Symfony (adapté pour Render)
-EXPOSE 8000
+# Démarrer le serveur PHP
+CMD ["php", "-S", "0.0.0.0:80", "-t", "public"]
 
-# Commande de démarrage (serveur Symfony)
-CMD ["php", "-S", "0.0.0.0:8000", "-t", "public"]
+# Ouvrir le port HTTP
+EXPOSE 80
