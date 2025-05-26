@@ -19,7 +19,7 @@ COPY . .
 RUN composer install --no-interaction --no-progress --optimize-autoloader
 
 # Démarrer le serveur Symfony sur le port 8000
-CMD ["php", "-S", "0.0.0.0:8000", "-t", "public"]
+CMD ["php", "-S", "0.0.0.0:${PORT}", "-t", "public"]
 
 # Exposer le port utilisé par Symfony
-EXPOSE 8000
+EXPOSE ${PORT}
