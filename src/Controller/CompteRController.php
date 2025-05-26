@@ -185,7 +185,7 @@ class CompteRController extends AbstractController
     public function search(string $nom): JsonResponse
     {
         // Recherche des comptes-rendus par le nom de l'animal
-        $comptesRendus = $this->repository->findOneBy(['nom' => $nom]);
+        $comptesRendus = $this->repository->findBy(['nom' => $nom]);
 
         // Vérification si des comptes-rendus ont été trouvés
         if (empty($comptesRendus)) {

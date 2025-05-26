@@ -1,26 +1,23 @@
 <?php
-
 namespace App\Document;
 
 use Doctrine\ODM\MongoDB\Mapping\Annotations as MongoDB;
 
-
-#[MongoDB\Document(collection: "LikeCounter")]  // Utilisation des attributs PHP 8
+#[MongoDB\Document(collection: "LikeCounter")]
 class LikeCounter
 {
     #[MongoDB\Id]
     private ?string $id = null;
 
     #[MongoDB\Field]
-    private string $animalId;
+    private int $animalId;
 
-    #[MongoDB\Field]
-    private int $count;
+    #[MongoDB\Field(name: "likeCount", type: "int")]
+    private int $count = 0;
 
     public function __construct(string $animalId)
     {
         $this->animalId = $animalId;
-        $this->count = 0; // Initialise le compteur à 0
     }
 
     public function getId(): ?string

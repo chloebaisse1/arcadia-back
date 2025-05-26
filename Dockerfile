@@ -14,3 +14,4 @@ RUN apk --no-cache add \
 
 # Installer les extensions PHP supplémentaires
 RUN docker-php-ext-install mysqli pdo pdo_mysql
+RUN apk update && apk add mysql-client

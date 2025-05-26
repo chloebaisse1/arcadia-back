@@ -11,14 +11,15 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 class LikeCounterController extends AbstractController
 {
     #[Route('/like/{animalId}', methods: ['POST', 'OPTIONS'])]
-    public function likeAnimal(Request $request, string $animalId, DocumentManager $dm): JsonResponse
+    public function likeAnimal(Request $request, int $animalId, DocumentManager $dm): JsonResponse
     {
         // Si la méthode est OPTIONS, renvoie les en-têtes CORS
         if ($request->isMethod('OPTIONS')) {
             return new JsonResponse(null, 200, [
-                'Access-Control-Allow-Origin' => 'http://localhost:3307',
+                'Access-Control-Allow-Origin' => 'http://localhost:3307',  // Origin autorisée
                 'Access-Control-Allow-Methods' => 'POST, OPTIONS',
                 'Access-Control-Allow-Headers' => 'Content-Type, Authorization',
+                'Access-Control-Allow-Credentials' => 'true', // Si nécessaire
                 'Access-Control-Max-Age' => '3600',
             ]);
         }
@@ -28,7 +29,7 @@ class LikeCounterController extends AbstractController
 
         if (!$likeCounter) {
             // Crée un nouveau compteur de likes si aucun n'existe
-            $likeCounter = new LikeCounter($animalId);
+            $likeCounter = new LikeCounter($animalId);  // Utilise le constructeur avec l'animalId en int
         }
 
         // Incrémente le compteur de likes
@@ -41,9 +42,20 @@ class LikeCounterController extends AbstractController
         return new JsonResponse(['message' => 'Like added', 'likes' => $likeCounter->getCount()], 201);
     }
 
-    #[Route('/likes', methods: ['GET'])]
-    public function getLikes(DocumentManager $dm): JsonResponse
+    #[Route('/likes', methods: ['GET', 'OPTIONS'])]
+    public function getLikes(Request $request, DocumentManager $dm): JsonResponse
     {
+        // Si la méthode est OPTIONS, renvoie les en-têtes CORS
+        if ($request->isMethod('OPTIONS')) {
+            return new JsonResponse(null, 200, [
+                'Access-Control-Allow-Origin' => 'http://localhost:3307',  // Origin autorisée
+                'Access-Control-Allow-Methods' => 'GET, OPTIONS',
+                'Access-Control-Allow-Headers' => 'Content-Type, Authorization',
+                'Access-Control-Allow-Credentials' => 'true',
+                'Access-Control-Max-Age' => '3600',
+            ]);
+        }
+
         // Récupère tous les compteurs de likes
         $likeCounters = $dm->getRepository(LikeCounter::class)->findAll();
 
