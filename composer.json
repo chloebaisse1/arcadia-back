@@ -66,10 +66,7 @@
     "symfony/polyfill-php82": "*"
   },
   "scripts": {
-    "post-install-cmd": [
-      "php bin/console cache:clear",
-      "php bin/console assets:install public"
-    ],
+    "post-install-cmd": [],
     "post-update-cmd": [
       "php bin/console cache:clear",
       "php bin/console assets:install public"
