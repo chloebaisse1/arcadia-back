@@ -1,3 +1,5 @@
+version: "3.8"
+
 services:
   nginx:
     image: nginx:1.22-alpine
@@ -7,7 +9,7 @@ services:
       - ./:/code
       - ./nginx.conf:/etc/nginx/nginx.conf
     depends_on:
-      - app # Change 'symfony-app' to 'app', which is the correct service name
+      - app
 
   php:
     build: .
@@ -49,16 +51,20 @@ services:
 
   app:
     build: .
-    container_name: symfony-app # Ensure the container name is correct here
+    container_name: symfony-app
     ports:
       - "8000:8000"
     environment:
+      APP_ENV: dev
       MONGODB_URL: mongodb://mongodb:27017
       MONGODB_DB: zoo_db
+      DATABASE_URL: mysql://user:password@mysql:3306/ecf
     depends_on:
       - mongodb
+      - mysql
     volumes:
       - ./:/code
+    command: php -S 0.0.0.0:8000 -t public
 
 volumes:
   data:
