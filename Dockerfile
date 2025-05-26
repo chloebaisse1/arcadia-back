@@ -9,6 +9,8 @@ RUN apt-get update && apt-get install -y \
 # Installer Composer manuellement
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 
+ENV SYMFONY_SKIP_AUTO_RUN=1
+
 # Créer le dossier de travail
 WORKDIR /app
 
