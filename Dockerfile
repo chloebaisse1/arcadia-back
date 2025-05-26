@@ -1,25 +1,25 @@
 FROM php:8.3-cli
 
-# Installer les dépendances système et l'extension MongoDB
+# Installer les dépendances système nécessaires
 RUN apt-get update && apt-get install -y \
-    libssl-dev pkg-config git unzip zlib1g-dev libicu-dev g++ gnupg2 \
+    libssl-dev pkg-config git unzip zlib1g-dev libicu-dev g++ gnupg2 curl \
     && pecl install mongodb-1.20.0 \
     && docker-php-ext-enable mongodb
 
-# Installer Composer depuis l'image officielle
-COPY --from=composer:2.7 /usr/bin/composer /usr/bin/composer
+# Installer Composer manuellement
+RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 
-# Définir le dossier de travail
-WORKDIR /code
+# Créer le dossier de travail
+WORKDIR /app
 
-# Copier tous les fichiers de l'application dans le conteneur
+# Copier les fichiers de l'application
 COPY . .
 
 # Installer les dépendances PHP
 RUN composer install --no-interaction --no-progress --optimize-autoloader
 
-# Démarrer le serveur Symfony sur le port 8000
-CMD ["php", "-S", "0.0.0.0:${PORT}", "-t", "public"]
+# Démarrer le serveur PHP
+CMD ["php", "-S", "0.0.0.0:80", "-t", "public"]
 
-# Exposer le port utilisé par Symfony
-EXPOSE ${PORT}
+# Ouvrir le port HTTP
+EXPOSE 80
