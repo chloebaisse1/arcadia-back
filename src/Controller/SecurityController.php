@@ -259,6 +259,7 @@ public function deleteUser(int $id): JsonResponse
     $this->manager->flush();
 
     // ajout d'un commentaire pour forcer le build
+     // Rebuild Platform.sh deployment - test route registration
 
     return new JsonResponse(null, Response::HTTP_NO_CONTENT); // Renvoie 204 No Content
 }
