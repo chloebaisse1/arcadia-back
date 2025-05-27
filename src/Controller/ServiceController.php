@@ -15,6 +15,8 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 use Symfony\Component\Serializer\SerializerInterface;
 
+ // ajout d'un commentaire pour forcer le build
+
 #[Route('api/service', name: 'app_api_service_')]
 class ServiceController extends AbstractController
 {
