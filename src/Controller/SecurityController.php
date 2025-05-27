@@ -258,6 +258,8 @@ public function deleteUser(int $id): JsonResponse
     $this->manager->remove($user);
     $this->manager->flush();
 
+    // ajout d'un commentaire pour forcer le build
+
     return new JsonResponse(null, Response::HTTP_NO_CONTENT); // Renvoie 204 No Content
 }
 }
