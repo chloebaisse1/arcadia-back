@@ -67,5 +67,7 @@ class LikeCounterController extends AbstractController
 
         // Retourne les likes sous forme de tableau d'objets
         return new JsonResponse(['likes' => $likes], 200);
+
+        // ajout d'un commentaire pour forcer le build
     }
 }
