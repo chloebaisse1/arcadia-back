@@ -18,6 +18,8 @@ web:
 mounts:
   "/var": "shared:files"
 
+disk: 1024 # 👈 ajout obligatoire quand on utilise mounts
+
 crons:
   cleanup:
     spec: "0 3 * * *"
