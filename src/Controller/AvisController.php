@@ -27,7 +27,7 @@ class AvisController extends AbstractController
     {
     }
 
-
+            // Rebuild Platform.sh deployment - test route registration
     #[Route( methods: 'POST')]
     #[OA\Post(
         path: "/api/avis",
