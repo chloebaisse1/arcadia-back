@@ -3,7 +3,7 @@ type: "php:8.2"
 
 dependencies:
   php:
-    ext-mongodb: "^1.21"
+    ext-mongodb: "1.19.4"
 
 runtime:
   extensions:
