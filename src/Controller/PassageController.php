@@ -27,6 +27,7 @@ class PassageController extends AbstractController
     ) {
     }
 
+    // Restreindre l'accès à la création d'un passage 
     #[Route(name: 'new', methods: ['POST', 'OPTIONS'])]
     #[IsGranted('ROLE_EMPLOYEE')] // Restreindre l'accès à la création d'un passage
     #[OA\Post(
