@@ -3,9 +3,6 @@ type: "php:8.2"
 
 build:
   flavor: none
-  commands:
-    - composer install --no-dev --prefer-dist --no-progress --no-interaction
-    - composer dump-autoload --optimize
 
 dependencies:
   php:
@@ -16,8 +13,7 @@ web:
     "/":
       root: "public"
       index: ["index.php"]
-      scripts: ["index.php"]
-  front_controller: "index.php"
+      scripts: true
 
 mounts:
   "/var": "shared:files"
@@ -38,5 +34,8 @@ variables:
     MAILER_DSN: "smtp://afd30c221ceb58:7f4d805b755214@smtp.mailtrap.io:2525"
 
 hooks:
+  build: |
+    composer install --no-dev --prefer-dist --no-progress --no-interaction
+    composer dump-autoload --optimize
   deploy: |
     php bin/console doctrine:migrations:migrate --no-interaction
