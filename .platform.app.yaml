@@ -1,24 +1,37 @@
 name: app
 type: "php:8.2"
 
-build:
-  flavor: none
+dependencies:
+  php:
+    ext-mongodb: "^1.21"
 
 runtime:
   extensions:
     - mongodb
+
+disk: 1024
+
+build:
+  flavor: none
+
+hooks:
+  build: |
+    set -e
+    composer install --no-dev --prefer-dist --no-interaction
+    composer dump-autoload --optimize
+
+  deploy: |
+    php bin/console doctrine:migrations:migrate --no-interaction
 
 web:
   locations:
     "/":
       root: "public"
       index: ["index.php"]
-      scripts: true
+      scripts: ["index.php"]
 
 mounts:
   "/var": "shared:files"
-
-disk: 1024
 
 crons:
   cleanup:
@@ -34,10 +47,3 @@ variables:
     MONGODB_URL: "mongodb+srv://baissechloe:uZQXpTiKdKnWpUNP@arcadia.txsodtm.mongodb.net/?retryWrites=true&w=majority&appName=arcadia"
     MONGODB_DB: "zoo-ecf"
     MAILER_DSN: "smtp://afd30c221ceb58:7f4d805b755214@smtp.mailtrap.io:2525"
-
-hooks:
-  build: |
-    composer install --no-dev --prefer-dist --no-progress --no-interaction
-    composer dump-autoload --optimize
-  deploy: |
-    php bin/console doctrine:migrations:migrate --no-interaction
