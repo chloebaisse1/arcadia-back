@@ -1,48 +1,47 @@
 name: app
-
-type: php:8.3
-
-runtime:
-    extensions:
-        - apcu
-        - mbstring
-        - sodium
-        - ctype
-        - iconv
-        
-
-#variables:
-#    php:
-#        # uncomment on PHP 7.4+
-#        #opcache.preload: config/preload.php
-
+type: 'php:8.2'
 build:
     flavor: none
 
-disk: 512
+dependencies:
+    php:
+        ext-mongodb: "*"
+
+build:
+    commands:
+        - composer install --no-dev --prefer-dist --no-progress --no-interaction
 
 web:
     locations:
         "/":
             root: "public"
-            expires: 1h
-            passthru: "/index.php"
+            index: ["index.php"]
+            scripts: ["index.php"]
 
-
+    # Reécritures pour éviter les erreurs 404 sur des routes Symfony
+    front_controller: "index.php"
 
 mounts:
-    "/var": { source: local, source_path: var }
-    
+    "/var": "shared:files"
+
+crons:
+    cleanup:
+        spec: "0 3 * * *"
+        cmd: "php bin/console cache:clear"
+
+variables:
+    env:
+        APP_ENV: "prod"
+        APP_DEBUG: "0"
+        APP_SECRET: "6a432e2ecfdfc8ea1e4d57f2d2e45a27"
+        DATABASE_URL: "mysql://415169:chloedu34320*@mysql-baissechloe.alwaysdata.net:3306/baissechloe_ecf"
+        MONGODB_URL: "mongodb+srv://baissechloe:uZQXpTiKdKnWpUNP@arcadia.txsodtm.mongodb.net/?retryWrites=true&w=majority&appName=arcadia"
+        MONGODB_DB: "zoo-ecf"
+        MAILER_DSN: "smtp://afd30c221ceb58:7f4d805b755214@smtp.mailtrap.io:2525"
 
 hooks:
     build: |
-        set -x -e
-
-        curl -fs https://get.symfony.com/cloud/configurator | bash
-        
-        NODE_VERSION=18 symfony-build
-
+        set -e
+        composer dump-autoload --optimize
     deploy: |
-        set -x -e
-
-        symfony-deploy
+        php bin/console doctrine:migrations:migrate --no-interaction
