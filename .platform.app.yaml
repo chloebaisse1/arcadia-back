@@ -1,47 +1,42 @@
 name: app
-type: 'php:8.2'
+type: "php:8.2"
+
 build:
-    flavor: none
+  flavor: none
+  commands:
+    - composer install --no-dev --prefer-dist --no-progress --no-interaction
+    - composer dump-autoload --optimize
 
 dependencies:
-    php:
-        ext-mongodb: "*"
-
-build:
-    commands:
-        - composer install --no-dev --prefer-dist --no-progress --no-interaction
+  php:
+    ext-mongodb: "*"
 
 web:
-    locations:
-        "/":
-            root: "public"
-            index: ["index.php"]
-            scripts: ["index.php"]
-
-    # Reécritures pour éviter les erreurs 404 sur des routes Symfony
-    front_controller: "index.php"
+  locations:
+    "/":
+      root: "public"
+      index: ["index.php"]
+      scripts: ["index.php"]
+  front_controller: "index.php"
 
 mounts:
-    "/var": "shared:files"
+  "/var": "shared:files"
 
 crons:
-    cleanup:
-        spec: "0 3 * * *"
-        cmd: "php bin/console cache:clear"
+  cleanup:
+    spec: "0 3 * * *"
+    cmd: "php bin/console cache:clear"
 
 variables:
-    env:
-        APP_ENV: "prod"
-        APP_DEBUG: "0"
-        APP_SECRET: "6a432e2ecfdfc8ea1e4d57f2d2e45a27"
-        DATABASE_URL: "mysql://415169:chloedu34320*@mysql-baissechloe.alwaysdata.net:3306/baissechloe_ecf"
-        MONGODB_URL: "mongodb+srv://baissechloe:uZQXpTiKdKnWpUNP@arcadia.txsodtm.mongodb.net/?retryWrites=true&w=majority&appName=arcadia"
-        MONGODB_DB: "zoo-ecf"
-        MAILER_DSN: "smtp://afd30c221ceb58:7f4d805b755214@smtp.mailtrap.io:2525"
+  env:
+    APP_ENV: "prod"
+    APP_DEBUG: "0"
+    APP_SECRET: "6a432e2ecfdfc8ea1e4d57f2d2e45a27"
+    DATABASE_URL: "mysql://415169:chloedu34320*@mysql-baissechloe.alwaysdata.net:3306/baissechloe_ecf"
+    MONGODB_URL: "mongodb+srv://baissechloe:uZQXpTiKdKnWpUNP@arcadia.txsodtm.mongodb.net/?retryWrites=true&w=majority&appName=arcadia"
+    MONGODB_DB: "zoo-ecf"
+    MAILER_DSN: "smtp://afd30c221ceb58:7f4d805b755214@smtp.mailtrap.io:2525"
 
 hooks:
-    build: |
-        set -e
-        composer dump-autoload --optimize
-    deploy: |
-        php bin/console doctrine:migrations:migrate --no-interaction
+  deploy: |
+    php bin/console doctrine:migrations:migrate --no-interaction
