@@ -4,9 +4,9 @@ type: "php:8.2"
 build:
   flavor: none
 
-dependencies:
-  php:
-    ext-mongodb: "*"
+runtime:
+  extensions:
+    - mongodb
 
 web:
   locations:
@@ -18,7 +18,7 @@ web:
 mounts:
   "/var": "shared:files"
 
-disk: 1024 # 👈 ajout obligatoire quand on utilise mounts
+disk: 1024
 
 crons:
   cleanup:
