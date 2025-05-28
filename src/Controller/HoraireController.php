@@ -24,7 +24,7 @@ class HoraireController extends AbstractController
         $this->entityManager = $entityManager;
     }
 
-    #[Route('', methods: 'GET')]
+    #[Route('', methods: ['GET'])]
     #[OA\Get(
         path: "/api/horaire",
         summary: "Récupérer tous les horaires",
@@ -65,7 +65,7 @@ class HoraireController extends AbstractController
         return new JsonResponse($responseData, Response::HTTP_OK);
     }
 
-    #[Route('', methods: 'POST')]
+    #[Route('', methods: ['POST'])]
     #[OA\Post(
         path: "/api/horaire",
         summary: "Ajouter un nouvel horaire",
@@ -122,7 +122,7 @@ class HoraireController extends AbstractController
         ], Response::HTTP_CREATED);
     }
 
-    #[Route('/{id}', methods: 'PUT')]
+    #[Route('/{id}', methods: ['PUT'])]
     #[OA\Put(
         path: "/api/horaire/{id}",
         summary: "Modifier un horaire existant",
@@ -168,7 +168,7 @@ class HoraireController extends AbstractController
         return new JsonResponse(['message' => 'Horaire modifié avec succès'], Response::HTTP_OK);
     }
 
-    #[Route('/{id}', methods: 'DELETE')]
+    #[Route('/{id}', methods: ['DELETE'])]
     #[OA\Delete(
         path: "/api/horaire/{id}",
         summary: "Supprimer un horaire",

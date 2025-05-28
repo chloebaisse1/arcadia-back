@@ -27,8 +27,8 @@ class AvisController extends AbstractController
     {
     }
 
-            // Rebuild Platform.sh deployment - test route registration
-    #[Route( methods: 'POST')]
+
+    #[Route( methods: ['POST'])]
     #[OA\Post(
         path: "/api/avis",
         summary: "Creation d'un avis",
@@ -80,7 +80,7 @@ class AvisController extends AbstractController
     }
 
 
-    #[Route('/{id}', name: 'show', methods: 'GET')]
+    #[Route('/{id}', name: 'show', methods: ['GET'])]
     #[OA\Get(
         path: "/api/avis/{id}",
         summary: "Afficher un avis par son ID",
@@ -128,7 +128,7 @@ class AvisController extends AbstractController
 
 
 
-    #[Route('/{id}', name: 'delete', methods: 'DELETE')]
+    #[Route('/{id}', name: 'delete', methods: ['DELETE'])]
     #[OA\Delete(
         path: "/api/avis/{id}",
         summary: "Supprimer un avis par son ID",

@@ -1,7 +1,9 @@
+# config/packages/nelmio_cors.yaml
+
 nelmio_cors:
   defaults:
     allow_origin:
-      - "http://localhost:3307" # Ajoutez ici toutes les origines autorisées
+      - "http://localhost:3307"
       - "http://127.0.0.1:3307"
     allow_credentials: true
     allow_headers:
@@ -13,37 +15,16 @@ nelmio_cors:
     allow_methods:
       - "GET"
       - "POST"
-      - "PUT"
-      - "DELETE"
       - "OPTIONS"
     max_age: 3600
+
   paths:
-    "^/api/":
-      allow_origin:
-        - "http://localhost:3307"
-        - "http://127.0.0.1:3307"
-      allow_credentials: true
     "^/like/":
       allow_origin:
         - "http://localhost:3307"
         - "http://127.0.0.1:3307"
-      allow_methods:
-        - "POST"
-        - "OPTIONS"
-      allow_headers:
-        - "Content-Type"
-        - "Authorization"
-        - "X-AUTH-TOKEN"
-      max_age: 3600
-    "^/likes$":
+
+    "^/likes":
       allow_origin:
         - "http://localhost:3307"
         - "http://127.0.0.1:3307"
-      allow_methods:
-        - "GET"
-        - "OPTIONS"
-      allow_headers:
-        - "Content-Type"
-        - "Authorization"
-        - "X-AUTH-TOKEN"
-      max_age: 3600

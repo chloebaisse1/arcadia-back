@@ -27,7 +27,7 @@ class CompteRController extends AbstractController
     }
 
    // Méthode pour lister tous les comptes-rendus, accessible aux vétérinaires et administrateurs
-    #[Route(name: 'list', methods: 'GET')]
+    #[Route(name: 'list', methods: ['GET'])]
     #[OA\Get(
         path: "/api/compteR",
         summary: "Lister tous les comptes-rendus vétérinaires",
@@ -63,7 +63,7 @@ class CompteRController extends AbstractController
     }
 
     // Méthode pour récupérer un compte-rendu par son ID
-    #[Route('/{id}', name: 'show', methods: 'GET')]
+    #[Route('/{id}', name: 'show', methods: ['GET'])]
     #[OA\Get(
         path: "/api/compteR/{id}",
         summary: "Récupérer un compte-rendu par son ID",
@@ -104,7 +104,7 @@ class CompteRController extends AbstractController
     }
 
     // Méthode pour créer un compte-rendu
-    #[Route(name: 'create', methods: 'POST')]
+    #[Route(name: 'create', methods: ['POST'])]
     #[OA\Post(
         path: "/api/compteR",
         summary: "Créer un nouveau compte-rendu vétérinaire",
@@ -152,7 +152,7 @@ class CompteRController extends AbstractController
         return new JsonResponse(null, Response::HTTP_CREATED, ['Location' => $location]);
     }
 
-    #[Route('/search/{nom}', name: 'search', methods: 'GET')]
+    #[Route('/search/{nom}', name: 'search', methods: ['GET'])]
     #[OA\Get(
         path: "/api/compteR/search/{nom}",
         summary: "Rechercher des comptes-rendus par le nom de l'animal",
@@ -200,7 +200,7 @@ class CompteRController extends AbstractController
     }
 
     // Méthode pour mettre à jour un compte-rendu
-    #[Route('/{id}', name: 'update', methods: 'PUT')]
+    #[Route('/{id}', name: 'update', methods: ['PUT'])]
     #[OA\Put(
         path: "/api/compteR/{id}",
         summary: "Mettre à jour un compte-rendu vétérinaire",
@@ -251,7 +251,7 @@ class CompteRController extends AbstractController
     }
 
     // Méthode pour supprimer un compte-rendu
-    #[Route('/{id}', name: 'delete', methods: 'DELETE')]
+    #[Route('/{id}', name: 'delete', methods: ['DELETE'])]
     #[OA\Delete(
         path: "/api/compteR/{id}",
         summary: "Supprimer un compte-rendu vétérinaire",

@@ -24,7 +24,7 @@ class SecurityController extends AbstractController
     ) {
     }
 
-    #[Route('/registration', name: 'registration', methods: 'POST')]
+    #[Route('/registration', name: 'registration', methods: ['POST'])]
     #[OA\Post(
         path: "/api/registration",
         summary: "Inscription d'un nouvel utilisateur",
@@ -87,7 +87,7 @@ class SecurityController extends AbstractController
         );
     }
 
-    #[Route('/login', name: 'login', methods: 'POST')]
+    #[Route('/login', name: 'login', methods: ['POST'])]
     #[OA\Post(
         path: "/api/login",
         summary: "Connecter un utilisateur",
@@ -134,7 +134,7 @@ class SecurityController extends AbstractController
         ]);
     }
 
-    #[Route('/account/me', name: 'me', methods: 'GET')]
+    #[Route('/account/me', name: 'me', methods: ['GET'])]
     #[OA\Get(
         path: "/api/account/me",
         summary: "Récupérer toutes les informations de l'objet User",
@@ -154,7 +154,7 @@ class SecurityController extends AbstractController
         return new JsonResponse($responseData, Response::HTTP_OK, [], true);
     }
 
-    #[Route('/account/edit', name: 'edit', methods: 'PUT')]
+    #[Route('/account/edit', name: 'edit', methods: ['PUT'])]
     #[OA\Put(
         path: "/api/account/edit",
         summary: "Modifier son compte utilisateur avec l'un ou tous les champs",
@@ -194,7 +194,7 @@ class SecurityController extends AbstractController
         return new JsonResponse(null, Response::HTTP_NO_CONTENT);
     }
 
-    #[Route('/users', name: 'get_users', methods: 'GET')]
+    #[Route('/users', name: 'get_users', methods: ['GET'])]
     #[OA\Get(
         path: "/api/users",
         summary: "Récupérer la liste des utilisateurs",
@@ -232,7 +232,7 @@ class SecurityController extends AbstractController
 
         return new JsonResponse($userData, Response::HTTP_OK);
     }
-#[Route('/users/{id}', name: 'delete_user', methods: 'DELETE')]
+#[Route('/users/{id}', name: 'delete_user', methods: ['DELETE'])]
 #[OA\Delete(
     path: "/api/users/{id}",
     summary: "Supprimer un utilisateur",
